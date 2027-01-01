@@ -29,7 +29,9 @@ test('paiement partiel puis complément, correction, annulation et espèces', as
 
   await page.goto(`/espace/${admin.entityId}/paiements`)
   await expect(main.getByTestId('charge')).toHaveCount(charges)
-  await expect(main.getByTestId('charge').first()).toHaveAttribute('data-status', 'late')
+  // La liste est triée de la plus récente à la plus ancienne : seule la dernière est en retard quel que soit le jour
+  // (l'échéance du mois en cours tombe le 1er et n'est pas encore en retard ce jour-là).
+  await expect(main.getByTestId('charge').nth(charges - 1)).toHaveAttribute('data-status', 'late')
   expect(await blockingViolations(page)).toEqual([])
 
   // Premier paiement : 1 000 € couvrent l'échéance la plus ancienne (850 €) et 150 € de la suivante.
