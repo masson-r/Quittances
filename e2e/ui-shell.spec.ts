@@ -53,7 +53,8 @@ test.describe("navigation de l'espace propriétaire", () => {
     }
     await expect(menu.getByRole('link', { name: 'Tableau de bord' })).toHaveAttribute('aria-current', 'page')
     await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden()
-    await expect(page.getByLabel('Structure')).toHaveCount(0)
+    // Le sélecteur du menu (colonne latérale) est absent ; le filtre « Structure » du tableau de bord, lui, existe dans le contenu.
+    await expect(page.getByRole('complementary').getByLabel('Structure')).toHaveCount(0)
 
     await menu.getByRole('link', { name: 'Biens' }).click()
     await expect(page.getByRole('heading', { name: 'Biens', level: 1 })).toBeVisible()
